@@ -1,0 +1,67 @@
+{
+  "name": "@trackwire/umami",
+  "version": "0.1.0",
+  "description": "Umami driver for @trackwire/core.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "npm@11.20.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trackwire/umami.git"
+  },
+  "homepage": "https://github.com/trackwire/umami#readme",
+  "bugs": "https://github.com/trackwire/umami/issues",
+  "keywords": ["analytics", "tracking", "umami", "nuxt"],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./nuxt": {
+      "types": "./dist/nuxt.d.mts",
+      "default": "./dist/nuxt.mjs"
+    }
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "unbuild",
+    "prepack": "unbuild",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "changeset": "changeset"
+  },
+  "peerDependencies": {
+    "@nuxt/kit": "^4.7.0",
+    "@trackwire/core": "^0.1.0",
+    "@trackwire/nuxt": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@nuxt/kit": {
+      "optional": true
+    },
+    "@trackwire/nuxt": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@nuxt/eslint-config": "^1.17.0",
+    "@nuxt/kit": "^4.7.1",
+    "@nuxt/schema": "^4.7.1",
+    "@trackwire/core": "^0.1.0",
+    "@trackwire/nuxt": "^0.1.0",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.16.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.9.3",
+    "unbuild": "^3.6.1",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

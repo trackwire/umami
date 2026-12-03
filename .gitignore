@@ -1,0 +1,16 @@
+*.log
+.DS_Store
+.env
+.env.*
+/.idea
+/.fleet
+/.codex
+/.cursor
+/.nova
+/.vscode
+/.zed
+node_modules
+dist
+.nuxt
+.output
+.data
