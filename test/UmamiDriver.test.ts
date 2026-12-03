@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Tracker } from '@trackwire/core';
 import type { TrackingDriverConfig } from '@trackwire/core';
+import { FakeConsentDriver, FakeScriptLoader } from '@trackwire/core/testing';
 import { UmamiDriver } from '../src';
-import { FakeConsentDriver, FakeScriptLoader } from './support';
 
 type UmamiWindow = Window & { umami?: { track: ReturnType<typeof vi.fn> } };
 
