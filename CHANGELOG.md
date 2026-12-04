@@ -1,5 +1,11 @@
 # @trackwire/umami
 
+## 0.2.0
+
+### Minor Changes
+
+- 22a0784: Record every event of the expanded catalog of `@trackwire/core` 0.2.0 under its alias or name, with `content_type`, `rating`, `file_name`, `video_title`, `list_name`, `promotion_name` or `method` where the event carries them. Requires `@trackwire/core` 0.2.0.
+
 ## 0.1.1
 
 ### Patch Changes
