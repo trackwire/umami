@@ -41,7 +41,27 @@ interface RecorderSettings {
 const DEFAULT_SCRIPT_URL = 'https://cloud.umami.is/script.js';
 const NEVER = new Promise<void>(() => {});
 const STRING_LIMIT = 500;
-const COMMERCE_EVENTS = ['item.view', 'cart.add', 'cart.remove', 'checkout.begin', 'checkout.payment_info'] as const satisfies CatalogEventName[];
+const PLAIN_EVENTS = [
+  'group.join',
+  'item.view',
+  'item.customize',
+  'cart.add',
+  'cart.remove',
+  'cart.view',
+  'checkout.begin',
+  'checkout.shipping_info',
+  'checkout.payment_info',
+  'order.refund',
+  'subscription.begin',
+  'trial.begin',
+  'tutorial.begin',
+  'tutorial.complete',
+  'lead.submit',
+  'application.submit',
+  'appointment.book',
+  'location.find',
+  'donation.complete',
+] as const satisfies CatalogEventName[];
 
 export class UmamiDriver implements TrackingDriver {
   static readonly driver = 'umami';
@@ -76,12 +96,23 @@ export class UmamiDriver implements TrackingDriver {
   subscribe(events: EventRegistrar): void {
     events.listen('auth.login', event => this.record(event, { method: event.data.method }));
     events.listen('auth.register', event => this.record(event, { method: event.data.method }));
-    events.listen('content.share', event => this.record(event, { method: event.data.method, content_type: event.data.contentType }));
     events.listen('search.submit', event => this.record(event, { search_term: event.data.term }));
+    events.listen('content.select', event => this.record(event, { content_type: event.data.contentType }));
+    events.listen('content.share', event => this.record(event, { method: event.data.method, content_type: event.data.contentType }));
+    events.listen('content.save', event => this.record(event, { content_type: event.data.contentType }));
+    events.listen('content.rate', event => this.record(event, { content_type: event.data.contentType, rating: event.data.rating }));
+    events.listen('file.download', event => this.record(event, { file_name: event.data.fileName }));
+    events.listen('video.watch', event => this.record(event, { video_title: event.data.title }));
+    events.listen('user.invite', event => this.record(event, { method: event.data.method }));
+    events.listen('item_list.view', event => this.record(event, { list_name: event.data.listName }));
+    events.listen('item.select', event => this.record(event, { list_name: event.data.listName }));
+    events.listen('promotion.view', event => this.record(event, { promotion_name: event.data.name }));
+    events.listen('promotion.select', event => this.record(event, { promotion_name: event.data.name }));
     events.listen('wishlist.add', event => this.record(event, { content_type: event.data.contentType }));
     events.listen('checkout.purchase', event => this.record(event, { revenue: event.data.value, currency: event.currency }));
+    events.listen('contact.begin', event => this.record(event, { method: event.data.method }));
 
-    for (const name of COMMERCE_EVENTS) events.listen(name, event => this.record(event));
+    for (const name of PLAIN_EVENTS) events.listen(name, event => this.record(event));
 
     events.listen(CustomEvent, event => this.record(event));
   }

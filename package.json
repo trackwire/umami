@@ -36,8 +36,8 @@
   },
   "peerDependencies": {
     "@nuxt/kit": "^4.7.0",
-    "@trackwire/core": "^0.1.0",
-    "@trackwire/nuxt": "^0.1.0"
+    "@trackwire/core": "^0.2.0",
+    "@trackwire/nuxt": "^0.2.0"
   },
   "peerDependenciesMeta": {
     "@nuxt/kit": {
@@ -52,8 +52,8 @@
     "@nuxt/eslint-config": "^1.17.0",
     "@nuxt/kit": "^4.7.1",
     "@nuxt/schema": "^4.7.1",
-    "@trackwire/core": "^0.1.1",
-    "@trackwire/nuxt": "^0.1.0",
+    "@trackwire/core": "^0.2.0",
+    "@trackwire/nuxt": "^0.2.0",
     "esbuild": "^0.28.0",
     "eslint": "^10.16.0",
     "happy-dom": "^21.0.4",

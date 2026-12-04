@@ -55,10 +55,15 @@ Every event is recorded under its alias, or under its name when it has none. The
 
 | Event | Added data |
 |---|---|
-| `auth.login`, `auth.register` | `method` |
-| `content.share` | `method`, `content_type` |
+| `auth.register`, `auth.login`, `user.invite`, `contact.begin` | `method` |
 | `search.submit` | `search_term` |
-| `wishlist.add` | `content_type` |
+| `content.select`, `content.save`, `wishlist.add` | `content_type` |
+| `content.share` | `method`, `content_type` |
+| `content.rate` | `content_type`, `rating` |
+| `file.download` | `file_name` |
+| `video.watch` | `video_title` |
+| `item_list.view`, `item.select` | `list_name` |
+| `promotion.view`, `promotion.select` | `promotion_name` |
 | `checkout.purchase` | `revenue`, `currency` |
 
 Events dispatched before the script loads are queued and sent once it does. String values are cut at 500 characters.

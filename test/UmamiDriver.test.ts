@@ -150,6 +150,27 @@ describe('UmamiDriver', () => {
     ]);
   });
 
+  it('records every catalog event', () => {
+    const { tracker } = makeTracker();
+    const track = installUmami();
+
+    tracker.dispatch('content.rate', { contentType: 'event', id: 7, rating: 5 });
+    tracker.dispatch('item_list.view', { listName: 'Weekend' });
+    tracker.dispatch('promotion.select', { name: 'Summer' });
+    tracker.dispatch('contact.begin', { method: 'phone' }, { as: 'organizer.call' });
+    tracker.dispatch('order.refund', { value: 300, transactionId: 'order-1' });
+    tracker.dispatch('lead.submit');
+
+    expect(track.mock.calls).toEqual([
+      ['content.rate', { content_type: 'event', rating: 5, app_platform: 'web', id: 7 }],
+      ['item_list.view', { list_name: 'Weekend', app_platform: 'web' }],
+      ['promotion.select', { promotion_name: 'Summer', app_platform: 'web' }],
+      ['organizer.call', { method: 'phone', app_platform: 'web' }],
+      ['order.refund', { app_platform: 'web', value: 300, transaction_id: 'order-1' }],
+      ['lead.submit', { app_platform: 'web' }],
+    ]);
+  });
+
   it('adds revenue to purchases', () => {
     const { tracker } = makeTracker();
     const track = installUmami();
