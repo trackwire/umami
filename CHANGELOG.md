@@ -1,5 +1,11 @@
 # @trackwire/umami
 
+## 0.2.1
+
+### Patch Changes
+
+- 74b225d: Show the TrackWire logo and package badges in the README.
+
 ## 0.2.0
 
 ### Minor Changes
