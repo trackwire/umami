@@ -37,7 +37,7 @@ describe('UmamiDriver', () => {
   });
 
   it('loads the tracker script tagged with its consent category', () => {
-    const { scripts } = makeTracker({ performance: true });
+    const { scripts } = makeTracker({ performance: true, errors: true });
 
     const main = scripts.scripts.get('umami')!;
     expect(main.script.src).toBe('https://stats.example.com/script.js');
@@ -45,6 +45,7 @@ describe('UmamiDriver', () => {
       'data-website-id': 'site',
       'data-auto-track': true,
       'data-performance': 'true',
+      'data-errors': 'true',
       'data-category': 'necessary',
     });
     expect(main.trigger).toBeUndefined();

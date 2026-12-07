@@ -43,6 +43,7 @@ drivers: {
 | `scriptUrl` | `https://cloud.umami.is/script.js` | Tracker script of a self-hosted Umami |
 | `autoTrack` | `true` | `data-auto-track` |
 | `performance` | `false` | `data-performance` |
+| `errors` | `false` | `data-errors`: records uncaught errors and unhandled promise rejections on the Errors page of Umami 3.5 or later |
 | `recorder` | `false` | Also loads `recorder.js` next to the tracker script, when session replays or heatmaps are turned on for the website in Umami |
 | `recorderCategory` | `'analytics'` | Consent category of the recorder |
 | `attributes` | `{}` | Extra attributes for the tracker script |

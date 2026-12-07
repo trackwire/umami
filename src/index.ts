@@ -21,6 +21,7 @@ export interface UmamiConfig {
   scriptUrl?: string
   autoTrack?: boolean
   performance?: boolean
+  errors?: boolean
   recorder?: boolean
   recorderCategory?: ConsentCategory
   attributes?: Record<string, string>
@@ -84,6 +85,7 @@ export class UmamiDriver implements TrackingDriver {
         'data-website-id': this.websiteId,
         'data-auto-track': this.config.autoTrack ?? true,
         'data-performance': this.config.performance ? 'true' : undefined,
+        'data-errors': this.config.errors ? 'true' : undefined,
         'data-category': this.category,
         ...this.config.attributes,
       },
