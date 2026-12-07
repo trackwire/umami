@@ -1,6 +1,6 @@
 {
   "name": "@trackwire/umami",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Umami driver for @trackwire/core.",
   "license": "MIT",
   "type": "module",
