@@ -1,5 +1,11 @@
 # @trackwire/umami
 
+## 0.3.0
+
+### Minor Changes
+
+- 5dbf956: Add the `errors` option, which turns on Umami's error tracking with `data-errors`.
+
 ## 0.2.1
 
 ### Patch Changes
